@@ -28,9 +28,9 @@
 
 ## 📱 Screenshots
 
-| Scanner Screen | Result Screen |
-|----------------|---------------|
-| *Coming soon*  | *Coming soon* |
+| Scanner Screen                                                                                               | Result Screen                                                                                              |
+|--------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
+| ![Scanner Screen](https://github.com/aixandrolab/qr-code-scanner/blob/master/data/images/scanner_screen.png) | ![Result Screen](https://github.com/aixandrolab/qr-code-scanner/blob/master/data/images/result_screen.png) |
 
 ---
 
