@@ -1,0 +1,16 @@
+<!-- Copyright (c) 2026, Alexander Suvorov. All rights reserved. -->
+<resources>
+    <string name="app_name">QR Code Scanner</string>
+    <string name="qr_code_help_text">Point your camera on QR code</string>
+    <string name="scan_results">SCAN RESULTS</string>
+    <string name="scan_again">Scan again</string>
+    <string name="grant_access_to_camera">Grant access to camera</string>
+    <string name="three_dots">...</string>
+    <string name="permissions_help">For application working, you need to grant camera permission</string>
+    <string name="allow">ALLOW</string>
+    <string name="exit">EXIT</string>
+    <string name="qr_code_scanner">QR Code Scanner</string>
+    <string name="info_icon">INFO icon</string>
+    <string name="github">GitHub</string>
+    <string name="copyright">Copyright © 2026, Alexander Suvorov. All rights reserved.</string>
+</resources>
