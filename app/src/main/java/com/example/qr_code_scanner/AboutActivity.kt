@@ -28,6 +28,7 @@ class AboutActivity : AppCompatActivity() {
         val backButton = findViewById<ImageView>(R.id.backButton)
         val versionText = findViewById<TextView>(R.id.tv_version)
         val githubCard = findViewById<TextView>(R.id.tv_github)
+        val releasesCard = findViewById<TextView>(R.id.tv_releases)
 
         val packageInfo = packageManager.getPackageInfo(packageName, 0)
         versionText.text = "Version ${packageInfo.versionName}"
@@ -35,7 +36,11 @@ class AboutActivity : AppCompatActivity() {
         backButton.setOnClickListener { finish() }
 
         githubCard.setOnClickListener {
-            startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/aixandrolab/qr_code_scanner".toUri()))
+            startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/aixandrolab/qr-code-scanner".toUri()))
+        }
+
+        releasesCard.setOnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/aixandrolab/qr-code-scanner/releases/latest".toUri()))
         }
     }
 }

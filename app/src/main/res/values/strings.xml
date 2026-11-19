@@ -49,4 +49,5 @@
     <string name="help_gestures_body">Drag the orange handle to reorder entries. Swipe left to delete (with confirmation). Swipe right to open the link — available only for URL QR codes.</string>
     <string name="help_storage_title">Storage &amp; Permissions</string>
     <string name="help_storage_body">The app requires access to all files to read and write the history file in Documents. On Android 11+ you will be asked to grant this permission in system settings. No data leaves your device.</string>
+    <string name="about_latest_release">Latest Release</string>
 </resources>

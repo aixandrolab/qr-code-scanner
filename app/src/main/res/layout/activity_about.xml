@@ -92,6 +92,18 @@
                 android:textColor="@color/orange"
                 android:textSize="16sp"
                 android:gravity="center"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/tv_releases"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_history_card"
+                android:padding="16dp"
+                android:text="@string/about_latest_release"
+                android:textColor="@color/orange"
+                android:textSize="16sp"
+                android:gravity="center"
                 android:layout_marginBottom="16dp" />
 
             <TextView
