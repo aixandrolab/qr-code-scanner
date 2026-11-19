@@ -18,4 +18,8 @@
     <string name="add_qr">Add QR</string>
     <string name="save_to_history">Save to History</string>
     <string name="saved_to_history">Saved</string>
+    <string name="delete_title">Delete QR code?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_message">"%1$s" will be removed from history.</string>
 </resources>

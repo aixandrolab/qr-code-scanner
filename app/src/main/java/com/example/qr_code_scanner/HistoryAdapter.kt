@@ -12,7 +12,9 @@ import java.util.Locale
 
 class HistoryAdapter(
     private val items: MutableList<QrHistoryEntry>,
-    private val onMove: (Int, Int) -> Unit
+    private val onMove: (Int, Int) -> Unit,
+    private val onDelete: (QrHistoryEntry) -> Unit,
+    val onOpenLink: (String) -> Unit
 ) : RecyclerView.Adapter<HistoryAdapter.ViewHolder>() {
 
     private val dateFormat = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
@@ -37,10 +39,33 @@ class HistoryAdapter(
 
     override fun getItemCount() = items.size
 
+    fun getItem(position: Int): QrHistoryEntry = items[position]
+
+    fun removeItem(position: Int) {
+        if (position < 0 || position >= items.size) return
+        val removed = items.removeAt(position)
+        notifyItemRemoved(position)
+        onDelete(removed)
+    }
+
     fun moveItem(fromPosition: Int, toPosition: Int) {
         val moved = items.removeAt(fromPosition)
         items.add(toPosition, moved)
         notifyItemMoved(fromPosition, toPosition)
         onMove(fromPosition, toPosition)
+    }
+
+    fun isLink(text: String): Boolean {
+        val trimmed = text.trim()
+        if (!trimmed.startsWith("http://", ignoreCase = true) &&
+            !trimmed.startsWith("https://", ignoreCase = true)) {
+            return false
+        }
+        return try {
+            val uri = android.net.Uri.parse(trimmed)
+            !uri.scheme.isNullOrEmpty() && !uri.host.isNullOrEmpty()
+        } catch (e: Exception) {
+            false
+        }
     }
 }

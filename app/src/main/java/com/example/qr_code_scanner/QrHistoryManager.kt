@@ -26,13 +26,9 @@ object QrHistoryManager {
         return appDir
     }
 
-    fun getHistoryFile(): File {
-        return File(getAppDir(), FILE_NAME)
-    }
+    fun getHistoryFile(): File = File(getAppDir(), FILE_NAME)
 
-    fun getOrderFile(): File {
-        return File(getAppDir(), ORDER_FILE_NAME)
-    }
+    fun getOrderFile(): File = File(getAppDir(), ORDER_FILE_NAME)
 
     fun saveEntry(context: Context, text: String) {
         val history = readHistory(context).toMutableList()
@@ -40,6 +36,15 @@ object QrHistoryManager {
         history.add(0, entry)
         writeHistory(history)
         updateOrderAfterAdd(entry.timestamp)
+    }
+
+    fun deleteEntry(context: Context, timestamp: Long) {
+        val history = readHistory(context).toMutableList()
+        history.removeAll { it.timestamp == timestamp }
+        writeHistory(history)
+        val order = loadOrder().toMutableList()
+        order.removeAll { it == timestamp }
+        saveOrder(order)
     }
 
     fun readHistory(context: Context): List<QrHistoryEntry> {
