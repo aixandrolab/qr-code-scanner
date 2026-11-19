@@ -52,6 +52,10 @@
             android:name=".HelpActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".DisclaimerActivity"
+            android:exported="false" />
+
         <activity android:name=".QrDetailActivity" android:exported="false" />
 
     </application>

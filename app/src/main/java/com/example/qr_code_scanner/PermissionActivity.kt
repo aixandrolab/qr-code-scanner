@@ -25,6 +25,14 @@ class PermissionActivity : AppCompatActivity() {
         controller.hide(WindowInsetsCompat.Type.statusBars())
         controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
 
+        val prefs = getSharedPreferences(DisclaimerActivity.PREFS_NAME, MODE_PRIVATE)
+        val accepted = prefs.getBoolean(DisclaimerActivity.KEY_DISCLAIMER_ACCEPTED, false)
+        if (!accepted) {
+            startActivity(Intent(this, DisclaimerActivity::class.java))
+            finish()
+            return
+        }
+
         setContentView(R.layout.activity_permissions)
 
         val btnAllow = findViewById<Button>(R.id.btn_allow)

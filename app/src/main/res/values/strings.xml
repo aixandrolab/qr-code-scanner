@@ -52,4 +52,7 @@
     <string name="about_latest_release">Latest Release</string>
     <string name="empty_history_title">No QR codes yet</string>
     <string name="empty_history_hint">Tap the + button to add your first QR code</string>
+    <string name="disclaimer_title">Legal Disclaimer</string>
+    <string name="disclaimer_accept">Accept</string>
+    <string name="disclaimer_decline">Decline</string>
 </resources>
