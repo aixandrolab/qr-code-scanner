@@ -13,4 +13,5 @@
     <string name="info_icon">INFO icon</string>
     <string name="github">GitHub</string>
     <string name="copyright">Copyright © 2026, Alexander Suvorov. All rights reserved.</string>
+    <string name="open_link">Open Link</string>
 </resources>
