@@ -51,6 +51,17 @@
         android:textStyle="bold"
         android:visibility="gone" />
 
+    <Button
+        android:id="@+id/btn_save"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/save_to_history"
+        android:backgroundTint="@color/orange"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
     <LinearLayout
         style="?android:attr/buttonBarStyle"
         android:layout_width="match_parent"
@@ -68,9 +79,9 @@
             android:text="@string/scan_again"
             android:backgroundTint="@color/orange"
             android:textColor="@color/black"
-            android:paddingLeft="32dp"
-            android:layout_marginEnd="32dp"
-            android:paddingRight="32dp" />
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:layout_marginEnd="8dp" />
 
         <Button
             android:id="@+id/btn_github"
@@ -81,8 +92,21 @@
             android:text="@string/github"
             android:backgroundTint="@color/orange"
             android:textColor="@color/black"
-            android:paddingLeft="32dp"
-            android:paddingRight="32dp" />
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btn_history"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/history_title"
+            android:backgroundTint="@color/orange"
+            android:textColor="@color/black"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp" />
 
     </LinearLayout>
 

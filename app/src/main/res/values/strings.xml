@@ -14,4 +14,8 @@
     <string name="github">GitHub</string>
     <string name="copyright">Copyright © 2026, Alexander Suvorov. All rights reserved.</string>
     <string name="open_link">Open Link</string>
+    <string name="history_title">History</string>
+    <string name="add_qr">Add QR</string>
+    <string name="save_to_history">Save to History</string>
+    <string name="saved_to_history">Saved</string>
 </resources>

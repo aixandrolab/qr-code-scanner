@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "qr-code-scanner"
+rootProject.name = "qr_code_scanner"
 include(":app")

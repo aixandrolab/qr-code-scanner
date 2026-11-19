@@ -10,12 +10,21 @@ import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class PermissionActivity : AppCompatActivity() {
     private val CAMERA_PERMISSION_CODE = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.hide(WindowInsetsCompat.Type.statusBars())
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
         setContentView(R.layout.activity_permissions)
 
         val btnAllow = findViewById<Button>(R.id.btn_allow)
@@ -23,7 +32,7 @@ class PermissionActivity : AppCompatActivity() {
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
             PackageManager.PERMISSION_GRANTED) {
-            openScanner()
+            openHistory()
         }
 
         btnAllow.setOnClickListener {
@@ -52,16 +61,18 @@ class PermissionActivity : AppCompatActivity() {
         when (requestCode) {
             CAMERA_PERMISSION_CODE -> {
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    openScanner()
+                    openHistory()
                 } else {
                     val rootView = window.decorView.findViewById<View>(android.R.id.content)
-                    SnackBarHelper.showSnackBar(rootView,"Camera permission is needed for QR code scanning.")
+                    SnackBarHelper.showSnackBar(rootView, "Camera permission is needed for QR code scanning.")
                 }
             }
         }
     }
-    private fun openScanner() {
-        val intent = Intent(this, MainActivity::class.java)
+
+    private fun openHistory() {
+        val intent = Intent(this, HistoryActivity::class.java)
         startActivity(intent)
+        finish()
     }
 }

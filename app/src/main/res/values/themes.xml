@@ -1,6 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) 2026, Alexander Suvorov. All rights reserved. -->
 <resources>
-    <style name="Base.Theme.Qr_code_scanner" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.qr_code_scanner" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/orange</item>
         <item name="colorPrimaryVariant">@color/dark_orange</item>
         <item name="colorOnPrimary">@color/black</item>
@@ -11,5 +12,5 @@
         <item name="android:windowBackground">@color/black</item>
     </style>
 
-    <style name="Theme.Qr_code_scanner" parent="Base.Theme.Qr_code_scanner" />
+    <style name="Theme.qr_code_scanner" parent="Base.Theme.qr_code_scanner" />
 </resources>
