@@ -19,8 +19,11 @@ import android.view.Menu
 import android.view.MotionEvent
 import android.view.View
 import android.view.Window
+import android.view.animation.Animation
+import android.view.animation.TranslateAnimation
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -42,6 +45,9 @@ class HistoryActivity : AppCompatActivity() {
     private lateinit var adapter: HistoryAdapter
     private lateinit var itemTouchHelper: ItemTouchHelper
     private lateinit var tvQrCount: TextView
+    private lateinit var emptyState: View
+    private lateinit var ivEmptyArrow: ImageView
+    private var arrowAnimation: Animation? = null
 
     private val cornerRadius by lazy { 12 * resources.displayMetrics.density }
 
@@ -58,6 +64,8 @@ class HistoryActivity : AppCompatActivity() {
         recyclerView = findViewById(R.id.rv_history)
         recyclerView.layoutManager = LinearLayoutManager(this)
         tvQrCount = findViewById(R.id.tv_qr_count)
+        emptyState = findViewById(R.id.empty_state)
+        ivEmptyArrow = findViewById(R.id.iv_empty_arrow)
 
         val fabAdd = findViewById<FloatingActionButton>(R.id.fab_add)
         fabAdd.setOnClickListener {
@@ -91,6 +99,7 @@ class HistoryActivity : AppCompatActivity() {
     private fun buildAdapter() {
         val history = QrHistoryManager.readHistory(this).toMutableList()
         updateCount(history.size)
+        updateEmptyState(history.isEmpty())
         adapter = HistoryAdapter(
             history,
             onMove = { from, to -> QrHistoryManager.moveEntry(from, to) },
@@ -109,6 +118,40 @@ class HistoryActivity : AppCompatActivity() {
 
     private fun updateCount(count: Int) {
         tvQrCount.text = if (count == 1) "1 QR code" else "$count QR codes"
+    }
+
+    private fun updateEmptyState(isEmpty: Boolean) {
+        if (isEmpty) {
+            emptyState.visibility = View.VISIBLE
+            ivEmptyArrow.visibility = View.VISIBLE
+            recyclerView.visibility = View.INVISIBLE
+            startArrowAnimation()
+        } else {
+            emptyState.visibility = View.GONE
+            ivEmptyArrow.visibility = View.GONE
+            recyclerView.visibility = View.VISIBLE
+            stopArrowAnimation()
+        }
+    }
+
+    private fun startArrowAnimation() {
+        if (arrowAnimation != null) return
+        val animation = TranslateAnimation(
+            TranslateAnimation.RELATIVE_TO_SELF, 0f,
+            TranslateAnimation.RELATIVE_TO_SELF, 0f,
+            TranslateAnimation.RELATIVE_TO_SELF, 0f,
+            TranslateAnimation.RELATIVE_TO_SELF, 0.3f
+        )
+        animation.duration = 700
+        animation.repeatMode = Animation.REVERSE
+        animation.repeatCount = Animation.INFINITE
+        ivEmptyArrow.startAnimation(animation)
+        arrowAnimation = animation
+    }
+
+    private fun stopArrowAnimation() {
+        ivEmptyArrow.clearAnimation()
+        arrowAnimation = null
     }
 
     private fun setupItemTouchHelper() {
@@ -233,6 +276,7 @@ class HistoryActivity : AppCompatActivity() {
             QrHistoryManager.deleteEntry(this, entry.timestamp)
             adapter.removeItem(position)
             updateCount(adapter.itemCount)
+            updateEmptyState(adapter.itemCount == 0)
             val rootView = window.decorView.findViewById<View>(android.R.id.content)
             SnackBarHelper.showSnackBar(rootView, "Deleted", true)
             dialog.dismiss()
@@ -267,6 +311,7 @@ class HistoryActivity : AppCompatActivity() {
     private fun loadHistory() {
         val history = QrHistoryManager.readHistory(this).toMutableList()
         updateCount(history.size)
+        updateEmptyState(history.isEmpty())
         adapter = HistoryAdapter(
             history,
             onMove = { from, to -> QrHistoryManager.moveEntry(from, to) },
