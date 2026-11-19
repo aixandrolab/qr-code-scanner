@@ -36,4 +36,17 @@
     <string name="save_name_title">Save QR Code</string>
     <string name="save_name_hint">If you leave the name empty, the QR content will be used (up to 15 characters).</string>
     <string name="save_name_placeholder">Name (optional)</string>
+    <string name="menu">Menu</string>
+    <string name="about">About</string>
+    <string name="help">Help</string>
+    <string name="about_description">QR Code Scanner is a simple, fast and privacy-friendly app for scanning and storing QR codes. All data is stored locally on your device.</string>
+    <string name="about_github">View on GitHub</string>
+    <string name="help_scan_title">Scanning</string>
+    <string name="help_scan_body">Tap the + button to open the scanner. Point the camera at a QR code — it will be decoded automatically. You can then save the result to your history, open the link (if any), or copy the text.</string>
+    <string name="help_history_title">History</string>
+    <string name="help_history_body">All saved QR codes are stored in Documents/qr-code-scanner on your device. You can rename, delete, download the QR image to the gallery, or view detailed information by tapping a card.</string>
+    <string name="help_gestures_title">Gestures</string>
+    <string name="help_gestures_body">Drag the orange handle to reorder entries. Swipe left to delete (with confirmation). Swipe right to open the link — available only for URL QR codes.</string>
+    <string name="help_storage_title">Storage &amp; Permissions</string>
+    <string name="help_storage_body">The app requires access to all files to read and write the history file in Documents. On Android 11+ you will be asked to grant this permission in system settings. No data leaves your device.</string>
 </resources>

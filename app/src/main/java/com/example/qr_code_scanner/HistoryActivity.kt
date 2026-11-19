@@ -15,10 +15,13 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.Settings
+import android.view.Menu
 import android.view.MotionEvent
 import android.view.View
 import android.view.Window
 import android.widget.Button
+import android.widget.ImageButton
+import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -38,6 +41,7 @@ class HistoryActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: HistoryAdapter
     private lateinit var itemTouchHelper: ItemTouchHelper
+    private lateinit var tvQrCount: TextView
 
     private val cornerRadius by lazy { 12 * resources.displayMetrics.density }
 
@@ -53,11 +57,15 @@ class HistoryActivity : AppCompatActivity() {
 
         recyclerView = findViewById(R.id.rv_history)
         recyclerView.layoutManager = LinearLayoutManager(this)
+        tvQrCount = findViewById(R.id.tv_qr_count)
 
         val fabAdd = findViewById<FloatingActionButton>(R.id.fab_add)
         fabAdd.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
         }
+
+        val btnMenu = findViewById<ImageButton>(R.id.btn_menu)
+        btnMenu.setOnClickListener { showMenu(btnMenu) }
 
         buildAdapter()
         setupItemTouchHelper()
@@ -66,8 +74,23 @@ class HistoryActivity : AppCompatActivity() {
         requestStoragePermissionIfNeeded()
     }
 
+    private fun showMenu(anchor: View) {
+        val popup = PopupMenu(this, anchor)
+        popup.menu.add(Menu.NONE, 1, Menu.NONE, getString(R.string.about))
+        popup.menu.add(Menu.NONE, 2, Menu.NONE, getString(R.string.help))
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> startActivity(Intent(this, AboutActivity::class.java))
+                2 -> startActivity(Intent(this, HelpActivity::class.java))
+            }
+            true
+        }
+        popup.show()
+    }
+
     private fun buildAdapter() {
         val history = QrHistoryManager.readHistory(this).toMutableList()
+        updateCount(history.size)
         adapter = HistoryAdapter(
             history,
             onMove = { from, to -> QrHistoryManager.moveEntry(from, to) },
@@ -82,6 +105,10 @@ class HistoryActivity : AppCompatActivity() {
             }
         )
         recyclerView.adapter = adapter
+    }
+
+    private fun updateCount(count: Int) {
+        tvQrCount.text = if (count == 1) "1 QR code" else "$count QR codes"
     }
 
     private fun setupItemTouchHelper() {
@@ -205,6 +232,7 @@ class HistoryActivity : AppCompatActivity() {
         btnDelete.setOnClickListener {
             QrHistoryManager.deleteEntry(this, entry.timestamp)
             adapter.removeItem(position)
+            updateCount(adapter.itemCount)
             val rootView = window.decorView.findViewById<View>(android.R.id.content)
             SnackBarHelper.showSnackBar(rootView, "Deleted", true)
             dialog.dismiss()
@@ -238,6 +266,7 @@ class HistoryActivity : AppCompatActivity() {
 
     private fun loadHistory() {
         val history = QrHistoryManager.readHistory(this).toMutableList()
+        updateCount(history.size)
         adapter = HistoryAdapter(
             history,
             onMove = { from, to -> QrHistoryManager.moveEntry(from, to) },
