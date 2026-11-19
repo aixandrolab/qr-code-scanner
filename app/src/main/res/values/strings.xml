@@ -22,4 +22,15 @@
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="delete_message">"%1$s" will be removed from history.</string>
+    <string name="back">Back</string>
+    <string name="qr_detail_title">QR Code Details</string>
+    <string name="qr_info_title">QR Code Details</string>
+    <string name="rename">Rename</string>
+    <string name="rename_title">Rename QR Code</string>
+    <string name="save">Save</string>
+    <string name="delete_from_history">Delete from History</string>
+    <string name="qr_content_label">Content</string>
+    <string name="download_qr">Download QR Code</string>
+    <string name="qr_saved">QR code saved to gallery</string>
+    <string name="qr_save_failed">Failed to save QR code</string>
 </resources>

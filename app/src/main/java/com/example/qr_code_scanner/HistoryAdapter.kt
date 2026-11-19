@@ -4,6 +4,7 @@ package com.example.qr_code_scanner
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import java.text.SimpleDateFormat
@@ -14,7 +15,8 @@ class HistoryAdapter(
     private val items: MutableList<QrHistoryEntry>,
     private val onMove: (Int, Int) -> Unit,
     private val onDelete: (QrHistoryEntry) -> Unit,
-    val onOpenLink: (String) -> Unit
+    val onOpenLink: (String) -> Unit,
+    private val onOpenInfo: (QrHistoryEntry) -> Unit
 ) : RecyclerView.Adapter<HistoryAdapter.ViewHolder>() {
 
     private val dateFormat = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
@@ -23,6 +25,8 @@ class HistoryAdapter(
         val tvText: TextView = view.findViewById(R.id.tv_history_text)
         val tvDate: TextView = view.findViewById(R.id.tv_history_date)
         val dragHandle: View = view.findViewById(R.id.drag_handle)
+        val btnInfo: ImageView = view.findViewById(R.id.btn_info)
+        val root: View = view
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -33,8 +37,15 @@ class HistoryAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val entry = items[position]
-        holder.tvText.text = entry.text
+        val display = if (entry.customName.isNullOrBlank()) {
+            entry.text.take(15) + if (entry.text.length > 15) "…" else ""
+        } else {
+            entry.customName
+        }
+        holder.tvText.text = display
         holder.tvDate.text = dateFormat.format(Date(entry.timestamp))
+        holder.btnInfo.setOnClickListener { onOpenInfo(entry) }
+        holder.root.setOnClickListener { onOpenInfo(entry) }
     }
 
     override fun getItemCount() = items.size

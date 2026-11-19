@@ -31,7 +31,6 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import androidx.core.graphics.toColorInt
 
 class HistoryActivity : AppCompatActivity() {
 
@@ -75,6 +74,11 @@ class HistoryActivity : AppCompatActivity() {
             onDelete = {},
             onOpenLink = { url ->
                 startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            },
+            onOpenInfo = { entry ->
+                val intent = Intent(this, QrDetailActivity::class.java)
+                intent.putExtra("timestamp", entry.timestamp)
+                startActivity(intent)
             }
         )
         recyclerView.adapter = adapter
@@ -132,7 +136,7 @@ class HistoryActivity : AppCompatActivity() {
             ) {
                 val itemView = viewHolder.itemView
                 if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
-                    val color = if (dX > 0) "#FF9800".toColorInt() else "#F44336".toColorInt()
+                    val color = if (dX > 0) Color.parseColor("#FF9800") else Color.parseColor("#F44336")
                     drawFullRoundedBackground(c, itemView, color)
                     if (dX > 0) {
                         drawSwipeIcon(c, itemView, dX, isLeft = false, iconRes = R.drawable.ic_open_link)
@@ -240,6 +244,11 @@ class HistoryActivity : AppCompatActivity() {
             onDelete = {},
             onOpenLink = { url ->
                 startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            },
+            onOpenInfo = { entry ->
+                val intent = Intent(this, QrDetailActivity::class.java)
+                intent.putExtra("timestamp", entry.timestamp)
+                startActivity(intent)
             }
         )
         recyclerView.adapter = adapter
@@ -250,7 +259,7 @@ class HistoryActivity : AppCompatActivity() {
             if (!Environment.isExternalStorageManager()) {
                 try {
                     val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
-                    intent.data = "package:$packageName".toUri()
+                    intent.data = Uri.parse("package:$packageName")
                     startActivity(intent)
                 } catch (e: Exception) {
                     startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))

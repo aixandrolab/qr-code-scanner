@@ -44,6 +44,8 @@
             android:name=".HistoryActivity"
             android:exported="false" />
 
+        <activity android:name=".QrDetailActivity" android:exported="false" />
+
     </application>
 
 </manifest>

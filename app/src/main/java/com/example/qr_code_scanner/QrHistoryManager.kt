@@ -20,14 +20,11 @@ object QrHistoryManager {
     fun getAppDir(): File {
         val documentsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
         val appDir = File(documentsDir, FOLDER_NAME)
-        if (!appDir.exists()) {
-            appDir.mkdirs()
-        }
+        if (!appDir.exists()) appDir.mkdirs()
         return appDir
     }
 
     fun getHistoryFile(): File = File(getAppDir(), FILE_NAME)
-
     fun getOrderFile(): File = File(getAppDir(), ORDER_FILE_NAME)
 
     fun saveEntry(context: Context, text: String) {
@@ -45,6 +42,15 @@ object QrHistoryManager {
         val order = loadOrder().toMutableList()
         order.removeAll { it == timestamp }
         saveOrder(order)
+    }
+
+    fun updateEntry(context: Context, updated: QrHistoryEntry) {
+        val history = readHistory(context).toMutableList()
+        val index = history.indexOfFirst { it.timestamp == updated.timestamp }
+        if (index != -1) {
+            history[index] = updated
+            writeHistory(history)
+        }
     }
 
     fun readHistory(context: Context): List<QrHistoryEntry> {
@@ -71,9 +77,7 @@ object QrHistoryManager {
         val byTimestamp = history.associateBy { it.timestamp }
         val ordered = order.mapNotNull { byTimestamp[it] }.toMutableList()
         history.forEach { entry ->
-            if (ordered.none { it.timestamp == entry.timestamp }) {
-                ordered.add(entry)
-            }
+            if (ordered.none { it.timestamp == entry.timestamp }) ordered.add(entry)
         }
         return ordered
     }
@@ -99,11 +103,8 @@ object QrHistoryManager {
 
     fun saveOrder(order: List<Long>) {
         try {
-            val json = gson.toJson(order)
-            FileWriter(getOrderFile()).use { it.write(json) }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+            FileWriter(getOrderFile()).use { it.write(gson.toJson(order)) }
+        } catch (e: Exception) { e.printStackTrace() }
     }
 
     fun moveEntry(fromPosition: Int, toPosition: Int) {
@@ -116,10 +117,7 @@ object QrHistoryManager {
 
     private fun writeHistory(history: List<QrHistoryEntry>) {
         try {
-            val json = gson.toJson(history)
-            FileWriter(getHistoryFile()).use { it.write(json) }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+            FileWriter(getHistoryFile()).use { it.write(gson.toJson(history)) }
+        } catch (e: Exception) { e.printStackTrace() }
     }
 }
