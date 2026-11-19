@@ -1,10 +1,10 @@
-# QR Code Scanner <sup>v1.0.0</sup>
+# QR Code Scanner <sup>v2.0.0</sup>
 
 ---
 
-**A simple and fast QR code scanner application with orange-black theme, copy-to-clipboard functionality, and GitHub integration.**
+**A simple and fast QR code scanner application with an orange-black theme, local history storage, drag-and-drop reordering, and detailed QR management.**
 
-**Designed for simplicity**: Scan QR codes instantly, copy results, and scan again - all in a beautiful dark-themed interface.
+**Designed for simplicity**: scan QR codes instantly, save them to local history, rename, reorder, open links, download QR images to the gallery, and scan again — all in a clean dark-themed interface.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 **By using this software, you agree to the full disclaimer terms.**
 
@@ -26,21 +26,29 @@
 
 ---
 
-## 📱 Screenshots
+## Screenshots
 
-| Scanner Screen                                                                                               | Result Screen                                                                                              |
-|--------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
-| ![Scanner Screen](https://github.com/aixandrolab/qr-code-scanner/blob/master/data/images/scanner_screen.png) | ![Result Screen](https://github.com/aixandrolab/qr-code-scanner/blob/master/data/images/result_screen.png) |
+| History Screen                                                                                               | Detail Screen                                                                                              | Result Screen                                                                                              |
+|--------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
+| ![History Screen](https://github.com/aixandrolab/qr-code-scanner/blob/master/data/images/history_screen.jpg) | ![Detail Screen](https://github.com/aixandrolab/qr-code-scanner/blob/master/data/images/detail_screen.jpg) | ![Result Screen](https://github.com/aixandrolab/qr-code-scanner/blob/master/data/images/result_screen.jpg) |
 
 ---
 
 ## Core Features
 
 - **QR Code Scanning** — Fast and accurate QR code detection
-- **Camera Permission Handling** — Graceful permission requests with dedicated screen
+- **Local History** — Every saved QR code is stored in `Documents/qr-code-scanner/history.json`
+- **Persistent Across Reinstalls** — History survives app reinstallation
+- **Drag & Drop Reordering** — Drag the orange handle to reorder entries
+- **Swipe Actions** — Swipe left to delete (with confirmation), swipe right to open links
+- **Detailed View** — View full content, generated QR image, rename, delete, download
+- **Custom Names** — Assign up to 255 characters per QR code with a live character counter
+- **Download to Gallery** — Save any QR code as a PNG image to the gallery
+- **Open Links** — One-tap opening for URL-based QR codes
 - **Copy to Clipboard** — Tap on scanned result to copy text
-- **Scan Again** — One-button return to scanner
-- **GitHub Integration** — Quick access to repository
+- **About & Help Screens** — Accessible from the top menu
+- **Legal Disclaimer** — Shown once on first launch
+- **Camera Permission Handling** — Graceful permission requests with a dedicated screen
 - **Orange-Black Theme** — Modern dark interface with orange accents
 - **Portrait Mode Only** — Optimized for comfortable one-handed use
 
@@ -60,9 +68,9 @@
 
 ### First Launch
 
-1. **Grant Camera Permission** — Required for QR code scanning
-2. **Point camera at any QR code**
-3. **View result** and copy if needed
+1. **Read and accept the Legal Disclaimer**
+2. **Grant Camera and Storage permissions**
+3. **Tap the + button** to open the scanner and start scanning
 
 ---
 
@@ -70,23 +78,37 @@
 
 ### Scanning a QR Code
 
-1. Launch the app
-2. Grant camera permission when prompted
-3. Point your camera at any QR code
-4. Result appears automatically
+1. Tap the **+** button on the History screen
+2. Point your camera at any QR code
+3. The result appears automatically on the Result screen
 
-### Copying Result
+### Saving to History
 
-- **Tap on the scanned text** to copy it to clipboard
-- Toast notification confirms successful copy
+- On the Result screen, tap **Save to History**
+- Optionally enter a custom name (up to 255 characters). If left empty, the QR content will be used
+- The save button is disabled after saving to prevent duplicates
 
-### Scanning Another Code
+### Managing History
 
-- Tap the **"SCAN AGAIN"** button to return to scanner
+- **Tap a card** or the **info icon** to open the detailed view
+- **Drag** the orange handle on the left to reorder entries
+- **Swipe left** to delete (confirmation required)
+- **Swipe right** to open a link (only for URL QR codes)
 
-### Opening GitHub Repository
+### Detail Screen
 
-- Tap the **"GitHub"** button to open the project repository
+- View the full QR content in a highlighted block
+- See the regenerated QR image
+- **Open Link** — if the content is a URL
+- **Download QR Code** — saves a PNG copy to the gallery (`Pictures/QR Code Scanner`)
+- **Rename** — assign a custom name up to 255 characters
+- **Delete from History** — removes the entry with confirmation
+
+### Menu
+
+- Tap the menu icon in the top-right corner
+- **About** — app information, version, repository and latest release links
+- **Help** — usage guide and storage information
 
 ---
 
@@ -98,24 +120,33 @@
 | Background     | Black (#000000)        |
 | Text           | White (#FFFFFF)        |
 | Buttons        | Orange with black text |
+| Header         | Orange with black text |
 
 ### Screens
 
-| Screen                | Description                                      |
-|-----------------------|--------------------------------------------------|
-| **Permission Screen** | Requests camera access before scanner loads      |
-| **Scanner Screen**    | QR code viewer with status text                  |
-| **Result Screen**     | Displays scanned content with action buttons     |
+| Screen                 | Description                                              |
+|------------------------|----------------------------------------------------------|
+| **Disclaimer Screen**  | Shown once on first launch, requires acceptance          |
+| **Permission Screen**  | Requests camera access before the scanner loads          |
+| **History Screen**     | List of saved QR codes with count, drag & drop, swipes   |
+| **Scanner Screen**     | QR code viewer with status text                          |
+| **Result Screen**      | Displays scanned content with action buttons             |
+| **Detail Screen**      | Full QR details with rename, delete, download, open link |
+| **About Screen**       | App information, version, repository and releases        |
+| **Help Screen**        | Usage guide and storage information                      |
 
 ---
 
 ## Permissions
 
-| Permission          | Required For                 |
-|---------------------|------------------------------|
-| CAMERA              | QR code scanning             |
+| Permission              | Required For                                   |
+|-------------------------|------------------------------------------------|
+| CAMERA                  | QR code scanning                               |
+| WRITE_EXTERNAL_STORAGE  | History storage on Android 9 and below         |
+| READ_EXTERNAL_STORAGE   | Reading history on Android 10–12               |
+| MANAGE_EXTERNAL_STORAGE | Direct file access in Documents on Android 11+ |
 
-**Note:** Camera permission is mandatory for the app to function. Permission is requested before the scanner initializes to prevent crashes.
+**Note:** Camera permission is mandatory for the app to function. Storage access is required to read and write the history file in `Documents/qr-code-scanner`. The app never sends data off the device.
 
 ---
 
@@ -127,6 +158,8 @@
 | UI                  | Material Design + XML            |
 | QR Scanning         | ZXing Android Embedded (4.3.0)   |
 | Barcode Library     | Google ZXing Core                |
+| JSON                | Gson (2.10.1)                    |
+| Lists               | RecyclerView (1.3.2)             |
 | Minimum SDK         | 24 (Android 7.0 Nougat)          |
 | Target SDK          | 36 (Android 15)                  |
 
@@ -134,6 +167,8 @@
 
 ```kotlin
 implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+implementation("com.google.code.gson:gson:2.10.1")
+implementation("androidx.recyclerview:recyclerview:1.3.2")
 ```
 
 ---
@@ -165,17 +200,58 @@ git clone https://github.com/aixandrolab/qr-code-scanner.git
 ```
 app/
 ├── src/main/java/com/example/qr_code_scanner/
-│   ├── PermissionActivity.kt    # Camera permission handling
-│   ├── MainActivity.kt          # QR scanner logic
-│   └── ResultActivity.kt        # Results display
+│   ├── DisclaimerActivity.kt      # First-launch legal disclaimer
+│   ├── PermissionActivity.kt      # Camera permission handling
+│   ├── HistoryActivity.kt         # History list with drag & drop, swipes
+│   ├── HistoryAdapter.kt          # RecyclerView adapter for history
+│   ├── MainActivity.kt            # QR scanner logic
+│   ├── ResultActivity.kt          # Scan result display
+│   ├── QrDetailActivity.kt        # Detailed QR view and actions
+│   ├── QrHistoryManager.kt        # JSON storage in Documents/qr-code-scanner
+│   ├── QrHistoryEntry.kt          # History entry data model
+│   ├── NameLimitHelper.kt         # Interactive 255-character limit
+│   ├── SnackBarHelper.kt          # Unified snackbar helper
+│   ├── AboutActivity.kt           # About screen
+│   └── HelpActivity.kt            # Help screen
 ├── src/main/res/
 │   ├── layout/
-│   │   ├── activity_permission.xml
+│   │   ├── activity_disclaimer.xml
+│   │   ├── activity_permissions.xml
+│   │   ├── activity_history.xml
 │   │   ├── activity_main.xml
-│   │   └── activity_result.xml
+│   │   ├── activity_result.xml
+│   │   ├── activity_qr_detail.xml
+│   │   ├── activity_about.xml
+│   │   ├── activity_help.xml
+│   │   ├── item_history_entry.xml
+│   │   ├── dialog_delete.xml
+│   │   ├── dialog_rename.xml
+│   │   └── dialog_save_name.xml
+│   ├── raw/
+│   │   └── disclaimer.txt         # Full disclaimer text
 │   └── values/
-│       ├── colors.xml           # Orange-black theme
-│       └── themes.xml           # App theme
+│       ├── colors.xml             # Orange-black theme
+│       ├── strings.xml            # All UI strings
+│       └── themes.xml             # App theme
+```
+
+---
+
+## Storage Layout
+
+All application data is stored in the public Documents folder and survives app reinstallation:
+
+```
+Documents/qr-code-scanner/
+├── history.json     # All saved QR codes
+└── order.json       # Custom ordering of history entries
+```
+
+Downloaded QR images are saved to the gallery:
+
+```
+Pictures/QR Code Scanner/
+└── QR_<timestamp>.png
 ```
 
 ---
@@ -199,4 +275,4 @@ Alexander Suvorov — [GitHub](https://github.com/aixandrolab)
 
 ---
 
-**Made with ❤️ for simplicity and speed**
+**Made with care for simplicity and speed**
