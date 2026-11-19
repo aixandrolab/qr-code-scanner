@@ -28,8 +28,12 @@ object QrHistoryManager {
     fun getOrderFile(): File = File(getAppDir(), ORDER_FILE_NAME)
 
     fun saveEntry(context: Context, text: String) {
+        saveEntry(context, text, "")
+    }
+
+    fun saveEntry(context: Context, text: String, customName: String) {
         val history = readHistory(context).toMutableList()
-        val entry = QrHistoryEntry(text, System.currentTimeMillis())
+        val entry = QrHistoryEntry(text, System.currentTimeMillis(), customName)
         history.add(0, entry)
         writeHistory(history)
         updateOrderAfterAdd(entry.timestamp)

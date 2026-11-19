@@ -56,12 +56,7 @@ class QrDetailActivity : AppCompatActivity() {
         val btnOpenLink = findViewById<Button>(R.id.btn_open_link_detail)
         val btnDownload = findViewById<Button>(R.id.btn_download_qr)
 
-        val displayName = if (entry.customName.isNullOrBlank()) {
-            entry.text.take(15) + if (entry.text.length > 15) "…" else ""
-        } else {
-            entry.customName
-        }
-        tvName.text = displayName
+        tvName.text = if (entry.customName.isNullOrBlank()) entry.text else entry.customName
         tvContent.text = entry.text
 
         try {
@@ -177,23 +172,33 @@ class QrDetailActivity : AppCompatActivity() {
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
         val etName = dialog.findViewById<EditText>(R.id.et_new_name)
+        val tvLimit = dialog.findViewById<TextView>(R.id.tv_name_limit)
         val btnCancel = dialog.findViewById<Button>(R.id.btn_rename_cancel)
         val btnSave = dialog.findViewById<Button>(R.id.btn_rename_save)
 
         etName.setText(entry.customName ?: "")
         etName.hint = entry.text.take(15)
+        NameLimitHelper.attach(etName, tvLimit, 255)
 
         btnCancel.setOnClickListener { dialog.dismiss() }
         btnSave.setOnClickListener {
-            val newName = etName.text.toString().trim().take(15)
+            val newName = etName.text.toString().trim()
             entry = entry.copy(customName = newName)
             QrHistoryManager.updateEntry(this, entry)
-            tvName.text = if (newName.isBlank()) {
-                entry.text.take(15) + if (entry.text.length > 15) "…" else ""
-            } else newName
+            tvName.text = if (newName.isBlank()) entry.text else newName
             dialog.dismiss()
         }
 
         dialog.show()
+        applyDialogWidth(dialog)
+    }
+
+    private fun applyDialogWidth(dialog: Dialog) {
+        val width = (resources.displayMetrics.widthPixels * 0.9f).toInt()
+        val maxWidth = (400 * resources.displayMetrics.density).toInt()
+        dialog.window?.setLayout(
+            width.coerceAtMost(maxWidth),
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        )
     }
 }

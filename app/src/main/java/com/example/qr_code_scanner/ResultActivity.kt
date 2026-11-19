@@ -1,13 +1,16 @@
 // Copyright (c) 2026, Alexander Suvorov. All rights reserved.
 package com.example.qr_code_scanner
 
+import android.app.Dialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.Window
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
@@ -29,7 +32,6 @@ class ResultActivity : AppCompatActivity() {
 
         val tvResult = findViewById<TextView>(R.id.tv_result)
         val btnScanAgain = findViewById<Button>(R.id.btn_scan_again)
-        val btnGitHub = findViewById<Button>(R.id.btn_github)
         val btnOpenLink = findViewById<Button>(R.id.btn_open_link)
         val btnHistory = findViewById<Button>(R.id.btn_history)
         val btnSave = findViewById<Button>(R.id.btn_save)
@@ -48,12 +50,11 @@ class ResultActivity : AppCompatActivity() {
         }
 
         btnSave.setOnClickListener {
-            QrHistoryManager.saveEntry(this, scannedText)
-            btnSave.isEnabled = false
-            btnSave.alpha = 0.5f
-            btnSave.text = getString(R.string.saved_to_history)
-            val rootView = window.decorView.findViewById<View>(android.R.id.content)
-            SnackBarHelper.showSnackBar(rootView, "Saved to history", true)
+            showSaveNameDialog(scannedText) {
+                btnSave.isEnabled = false
+                btnSave.alpha = 0.5f
+                btnSave.text = getString(R.string.saved_to_history)
+            }
         }
 
         btnHistory.setOnClickListener {
@@ -75,11 +76,45 @@ class ResultActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+    }
 
-        btnGitHub.setOnClickListener {
-            val url = "https://github.com/aixandrolab/qr_code_scanner"
-            startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+    private fun showSaveNameDialog(scannedText: String, onSaved: () -> Unit) {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setContentView(R.layout.dialog_save_name)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.setCancelable(false)
+
+        val etName = dialog.findViewById<EditText>(R.id.et_save_name)
+        val tvLimit = dialog.findViewById<TextView>(R.id.tv_name_limit)
+        val btnCancel = dialog.findViewById<Button>(R.id.btn_save_name_cancel)
+        val btnConfirm = dialog.findViewById<Button>(R.id.btn_save_name_confirm)
+
+        etName.hint = scannedText.take(15)
+        NameLimitHelper.attach(etName, tvLimit, 255)
+
+        btnCancel.setOnClickListener { dialog.dismiss() }
+
+        btnConfirm.setOnClickListener {
+            val customName = etName.text.toString().trim()
+            QrHistoryManager.saveEntry(this, scannedText, customName)
+            val rootView = window.decorView.findViewById<View>(android.R.id.content)
+            SnackBarHelper.showSnackBar(rootView, "Saved to history", true)
+            dialog.dismiss()
+            onSaved()
         }
+
+        dialog.show()
+        applyDialogWidth(dialog)
+    }
+
+    private fun applyDialogWidth(dialog: Dialog) {
+        val width = (resources.displayMetrics.widthPixels * 0.9f).toInt()
+        val maxWidth = (400 * resources.displayMetrics.density).toInt()
+        dialog.window?.setLayout(
+            width.coerceAtMost(maxWidth),
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        )
     }
 
     private fun String.toValidHttpUri(): Uri? {
