@@ -1,4 +1,4 @@
-# QR Code Scanner <sup>v2.0.0</sup>
+# QR Code Scanner <sup>v2.0.1</sup>
 
 ---
 
