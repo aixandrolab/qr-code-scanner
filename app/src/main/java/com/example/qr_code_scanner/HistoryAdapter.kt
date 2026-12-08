@@ -20,6 +20,7 @@ class HistoryAdapter(
 ) : RecyclerView.Adapter<HistoryAdapter.ViewHolder>() {
 
     private val dateFormat = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
+    private val maxNameLength = 30
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvText: TextView = view.findViewById(R.id.tv_history_text)
@@ -37,15 +38,17 @@ class HistoryAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val entry = items[position]
-        val display = if (entry.customName.isNullOrBlank()) {
-            entry.text.take(15) + if (entry.text.length > 15) "…" else ""
-        } else {
-            entry.customName
-        }
-        holder.tvText.text = display
+        holder.tvText.text = displayName(entry)
         holder.tvDate.text = dateFormat.format(Date(entry.timestamp))
         holder.btnInfo.setOnClickListener { onOpenInfo(entry) }
         holder.root.setOnClickListener { onOpenInfo(entry) }
+    }
+
+    private fun displayName(entry: QrHistoryEntry): String {
+        val source = if (entry.customName.isNullOrBlank()) entry.text else entry.customName.trim()
+        val trimmed = source.trim()
+        if (trimmed.length <= maxNameLength) return trimmed
+        return trimmed.take(maxNameLength).trimEnd() + "…"
     }
 
     override fun getItemCount() = items.size

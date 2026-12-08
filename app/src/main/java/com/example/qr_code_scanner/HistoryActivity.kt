@@ -18,6 +18,7 @@ import android.provider.Settings
 import android.view.Menu
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.Window
 import android.view.animation.Animation
 import android.view.animation.TranslateAnimation
@@ -33,6 +34,7 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -72,6 +74,8 @@ class HistoryActivity : AppCompatActivity() {
             startActivity(Intent(this, MainActivity::class.java))
         }
 
+        applyNavigationBarInsets()
+
         val btnMenu = findViewById<ImageButton>(R.id.btn_menu)
         btnMenu.setOnClickListener { showMenu(btnMenu) }
 
@@ -80,6 +84,32 @@ class HistoryActivity : AppCompatActivity() {
         bindDragHandles()
 
         requestStoragePermissionIfNeeded()
+    }
+
+    private fun applyNavigationBarInsets() {
+        val root = findViewById<View>(R.id.history_root)
+        val fab = findViewById<FloatingActionButton>(R.id.fab_add)
+        val fabParams = fab.layoutParams as ViewGroup.MarginLayoutParams
+        val fabBottomMargin = fabParams.bottomMargin
+        val arrowParams = ivEmptyArrow.layoutParams as ViewGroup.MarginLayoutParams
+        val arrowBottomMargin = arrowParams.bottomMargin
+        val listBottomPadding = recyclerView.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bottomInset = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            fabParams.bottomMargin = fabBottomMargin + bottomInset
+            fab.layoutParams = fabParams
+            arrowParams.bottomMargin = arrowBottomMargin + bottomInset
+            ivEmptyArrow.layoutParams = arrowParams
+            recyclerView.setPadding(
+                recyclerView.paddingLeft,
+                recyclerView.paddingTop,
+                recyclerView.paddingRight,
+                listBottomPadding + bottomInset
+            )
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
     }
 
     private fun showMenu(anchor: View) {
